@@ -1,6 +1,6 @@
 ---
-title: "The Missing --end-of-options: Argument Injection in Gogs' rev-parse Path"
-date: 2026-07-24
+title: "The Missing --end-of-options: Argument Injection in Gogs' rev-parse Path (CVE-2026-84362)"
+date: 2026-12-07
 categories: ["Blog"]
 tags: ["Gogs", "Git", "Argument Injection", "CWE-88", "Web Security", "Research", "CVE-2026-84362"]
 author: "z3r0s"
