@@ -2,14 +2,14 @@
 title: "BerqWP <= 4.0.30: Broken Access Control via Missing Authorization"
 date: 2026-07-07
 categories: ["Blog"]
-tags: ["WordPress", "Broken Access Control", "Missing Authorization", "Patchstack", "CWE-862", "Research"]
+tags: ["WordPress", "Broken Access Control", "Missing Authorization", "Patchstack", "CWE-862", "Research", "CVE-2026-78528"]
 author: "z3r0s"
-draft: true
+draft: false
 ---
 
 <div style="border:1px solid #2b2b2b;border-radius:10px;padding:1.25rem 1.5rem;margin:0 0 2rem;background:linear-gradient(135deg,#0d0d0f 0%,#15151a 100%);color:#e8e8e8;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;">
   <div style="font-size:0.75rem;letter-spacing:0.15em;color:#8a8a8a;text-transform:uppercase;">Broken Access Control</div>
-  <div style="font-size:1.35rem;font-weight:700;margin:0.35rem 0 0.9rem;color:#fff;">BerqWP &mdash; All-In-One Optimization for Core Web Vitals</div>
+  <div style="font-size:1.35rem;font-weight:700;margin:0.35rem 0 0.9rem;color:#fff;">BerqWP - All-In-One Optimization for Core Web Vitals</div>
   <table style="width:100%;border-collapse:collapse;font-size:0.85rem;">
     <tbody>
       <tr><td style="padding:3px 12px 3px 0;color:#8a8a8a;">Affected</td><td style="color:#f0f0f0;">&lt;= 4.0.30 (wp.org slug <code>searchpro</code>)</td></tr>
@@ -17,7 +17,7 @@ draft: true
       <tr><td style="padding:3px 12px 3px 0;color:#8a8a8a;">CWE</td><td style="color:#f0f0f0;">CWE-862</td></tr>
       <tr><td style="padding:3px 12px 3px 0;color:#8a8a8a;">Privilege</td><td style="color:#f0f0f0;">Subscriber (any authenticated user)</td></tr>
       <tr><td style="padding:3px 12px 3px 0;color:#8a8a8a;">Impact</td><td style="color:#f0f0f0;">Settings takeover, info disclosure, config tampering, DoS</td></tr>
-      <tr><td style="padding:3px 12px 3px 0;color:#8a8a8a;">Reported</td><td style="color:#f0f0f0;">Patchstack VDP &middot; accepted &middot; no CVE assigned yet</td></tr>
+      <tr><td style="padding:3px 12px 3px 0;color:#8a8a8a;">Reported</td><td style="color:#f0f0f0;">Patchstack VDP &middot; accepted &middot; CVE-2026-78528</td></tr>
     </tbody>
   </table>
 </div>
@@ -339,7 +339,7 @@ The whole thing boiled down:
 | Discovery | Source review of v4.0.30 found missing `current_user_can()` across multiple handlers |
 | Verification | Local WordPress PoC confirmed Subscriber-level exploitation |
 | Submission | Reported through the Patchstack VDP with full PoC and suggested fix |
-| Status | Accepted by Patchstack. No CVE assigned yet |
+| Status | Accepted by Patchstack. CVE-2026-78528 assigned |
 
 ---
 
