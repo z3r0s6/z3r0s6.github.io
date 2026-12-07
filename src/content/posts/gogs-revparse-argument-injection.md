@@ -2,12 +2,12 @@
 title: "The Missing --end-of-options: Argument Injection in Gogs' rev-parse Path"
 date: 2026-07-24
 categories: ["Blog"]
-tags: ["Gogs", "Git", "Argument Injection", "CWE-88", "Web Security", "Research"]
+tags: ["Gogs", "Git", "Argument Injection", "CWE-88", "Web Security", "Research", "CVE-2026-84362"]
 author: "z3r0s"
-draft: true
+draft: false
 ---
 
-Gogs shells out to `git` a lot. Its a self-hosted Git service written in Go, and under the hood plenty of its API endpoints turn your request into a `git` command line and run it. Any time a web app builds a command line out of user input, the interesting question is whether your input can stop being an argument and start being an option. In Gogs' `rev-parse` path it can, and the reason is one missing separator. Tracked here as **CVE-XXXX-XXXXX** (pending assignment).
+Gogs shells out to `git` a lot. Its a self-hosted Git service written in Go, and under the hood plenty of its API endpoints turn your request into a `git` command line and run it. Any time a web app builds a command line out of user input, the interesting question is whether your input can stop being an argument and start being an option. In Gogs' `rev-parse` path it can, and the reason is one missing separator. Tracked as **CVE-2026-84362** ([GHSA-mxrh-2rxr-6mqc](https://github.com/gogs/gogs/security/advisories/GHSA-mxrh-2rxr-6mqc)).
 
 ## What --end-of-options actually does
 
@@ -124,4 +124,4 @@ cmd.AddArgs("--end-of-options", rev)
 
 and the same for `Checkout` and `CatFileType`. Since three sibling functions in this exact library already do this, the cleaner long-term move is to make it the default in the command builder for any subcommand that accepts refs, so a future `rev-parse`-shaped function cant forget it. Stripping leading dashes from the input works too, but `--end-of-options` is the git-blessed way to say "this token is data, not a flag", and it doesnt mangle legitimate refs that happen to be unusual.
 
-*Found by z3r0s (https://github.com/z3r0s6) via manual source review of Gogs 0.15.0+dev and gogs/git-module v1.8.8. CWE-88, CVE pending assignment.*
+*Found by z3r0s (https://github.com/z3r0s6) via manual source review of Gogs 0.15.0+dev and gogs/git-module v1.8.8. CWE-88, CVE-2026-84362.*
